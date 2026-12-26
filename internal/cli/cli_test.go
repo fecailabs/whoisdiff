@@ -62,3 +62,35 @@ func TestUnknownMode(t *testing.T) {
 		t.Errorf("stderr missing unknown mode, got %q", errBuf.String())
 	}
 }
+
+func TestModeDispatch(t *testing.T) {
+	cases := [][]string{
+		{"query"},
+		{"query", "--domain", "example.zz"},
+		{"parse"},
+		{"reverse"},
+		{"diff"},
+		{"diff", "-a", "/nonexistent/a.txt"},
+	}
+	for _, args := range cases {
+		var out, errBuf bytes.Buffer
+		code := Run(args, &out, &errBuf)
+		if code == 0 {
+			t.Errorf("args %v exited 0, want non-zero", args)
+		}
+		if errBuf.Len() == 0 {
+			t.Errorf("args %v produced no stderr diagnostics", args)
+		}
+	}
+}
+
+func TestQueryDispatchUnknownTLD(t *testing.T) {
+	var out, errBuf bytes.Buffer
+	code := Run([]string{"query", "--domain", "example.zz"}, &out, &errBuf)
+	if code != 1 {
+		t.Fatalf("exit %d, want 1", code)
+	}
+	if !strings.Contains(errBuf.String(), `no known whois server for tld "zz"`) {
+		t.Errorf("stderr %q", errBuf.String())
+	}
+}

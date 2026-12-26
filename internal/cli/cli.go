@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/fecailabs/whoisdiff/internal/mode"
 	"github.com/fecailabs/whoisdiff/internal/usage"
 )
 
@@ -15,6 +16,14 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	switch args[0] {
+	case "query":
+		return mode.RunQuery(args[1:], stdout, stderr)
+	case "parse":
+		return mode.RunParse(args[1:], stdout, stderr)
+	case "reverse":
+		return mode.RunReverse(args[1:], stdout, stderr)
+	case "diff":
+		return mode.RunDiff(args[1:], stdout, stderr)
 	case "-version", "--version", "version":
 		fmt.Fprintf(stdout, "whoisdiff version %s\n", Version)
 		return 0
