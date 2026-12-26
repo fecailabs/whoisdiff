@@ -299,11 +299,12 @@ func TestMergeThinThick(t *testing.T) {
 		Created:        "2020-01-01T12:00:00Z",
 	}
 	thick := &Record{
-		Domain:        "example.com",
-		Registrar:     "Example Registrar, Inc.",
-		RegistrantOrg: "Example Organisation Ltd",
-		Updated:       "2024-06-02T09:30:00Z",
-		NameServers:   []string{"ns1.example.com", "ns2.example.com"},
+		Domain:         "example.com",
+		Registrar:      "Example Registrar, Inc.",
+		RegistrantOrg:  "Example Organisation Ltd",
+		Updated:        "2024-06-02T09:30:00Z",
+		NameServers:    []string{"ns1.example.com", "ns2.example.com"},
+		ReferralServer: "whois.other.example",
 	}
 	m := Merge(thin, thick)
 	if m.Domain != "example.com" {
@@ -319,7 +320,7 @@ func TestMergeThinThick(t *testing.T) {
 		t.Errorf("created %q", m.Created)
 	}
 	if m.ReferralServer != "whois.registrar.example" {
-		t.Errorf("referral %q", m.ReferralServer)
+		t.Errorf("referral %q, thin referral must win over thick self reference", m.ReferralServer)
 	}
 	if strings.Join(m.NameServers, ",") != "ns1.example.com,ns2.example.com" {
 		t.Errorf("nameservers %v", m.NameServers)

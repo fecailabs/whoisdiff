@@ -122,7 +122,7 @@ func Merge(thin, thick *Record) *Record {
 		Updated:             pick(thin.Updated, thick.Updated),
 		Expires:             pick(thin.Expires, thick.Expires),
 		RegistrantOrg:       pick(thin.RegistrantOrg, thick.RegistrantOrg),
-		ReferralServer:      pick(thin.ReferralServer, thick.ReferralServer),
+		ReferralServer:      pick(thick.ReferralServer, thin.ReferralServer),
 		Statuses:            pickList(thick.Statuses, thin.Statuses),
 		NameServers:         pickList(thick.NameServers, thin.NameServers),
 	}
